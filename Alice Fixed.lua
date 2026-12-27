@@ -35653,7 +35653,6 @@ function UI.mount()
 		btn.Parent = card
 		local btc = Instance.new("UICorner"); btc.CornerRadius = UDim.new(0, 5); btc.Parent = btn
 
-		local charge = 0
 		btn.MouseButton1Click:Connect(function()
 			if System.RP and System.RP.triggerClimax then
 				System.RP.triggerClimax(false)

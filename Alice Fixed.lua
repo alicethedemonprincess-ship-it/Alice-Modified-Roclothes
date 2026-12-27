@@ -34832,7 +34832,7 @@ function UI.mount()
 	})
 	local slSpeed
 	slSpeed = secRpR:CreateSlider({
-		Name = "Speed", Min = 0.25, Max = 2.0, Step = 0.05, Decimals = 2, Default = 1.0, IgnoreConfig = true,
+		Name = "Speed", Min = 0.25, Max = 100.0, Step = 0.05, Decimals = 2, Default = 1.0, IgnoreConfig = true,
 		Callback = makeSetter(g, function(v)
 			local cur = RP and RP.playing and RP.playing()
 			if cur and cur.remotePartnerUid and cur.side == "b" then

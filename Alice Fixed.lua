@@ -11790,13 +11790,13 @@ end
 function Function.CumDripDisplay(obj)
 	local pe = Instance.new("ParticleEmitter", obj)
 	pe.Texture = Function.GetAsset("rbxasset://HimerosReborn/assets/16235774309.png")
-	pe.Rate = 1; pe.Speed = NumberRange.new(0, 100); pe.Lifetime = NumberRange.new(100, 1000)
+	pe.Rate = 1; pe.Speed = NumberRange.new(0, 100); pe.Lifetime = NumberRange.new(0, 0)
 end
 
 function Function.Lactation(obj)
 	local pe = Instance.new("ParticleEmitter", obj)
 	pe.Texture = "http://www.roblox.com/asset/?id=296981321"
-	pe.Rate = 1; pe.Speed = NumberRange.new(1, 100); pe.Lifetime = NumberRange.new(100, 1000)
+	pe.Rate = 1; pe.Speed = NumberRange.new(1, 100); pe.Lifetime = NumberRange.new(0, 0)
 end
 
 function Function.TopLayer() end
@@ -18980,12 +18980,12 @@ local function attachSurfaceBlob(parentPart, localCF, prof, seed, targetScale, g
 	w.Parent = blob
 	blob.Parent = getFluidContainer()
 	TS:Create(blob, TweenInfo.new(growTime or 1.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = baseSz * targetScale }):Play()
-	task.delay(holdTime or 9, function()
+	task.delay(holdTime or 0, function()
 		if blob.Parent then
 			local fade = TS:Create(blob, TweenInfo.new(2.2, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { Transparency = 1 })
 			fade:Play()
 			fade.Completed:Wait()
-			pcall(function() blob:Destroy() end)
+			pcall(function() end)
 		end
 	end)
 	return blob

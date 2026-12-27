@@ -4203,7 +4203,7 @@ local function createNativeSpeedSlider(parentArea, yOffset, pickerObj, popupConn
     local fillGlow = library and library:AddGlow(fill, 3, 0.65, Theme.SliderFill) or nil
     if fillGlow then fillGlow.Name = "FillGlow" end
     local hitbox = UIHelper.create("TextButton", { Name = "SliderHitbox", Size = UDim2.new(1, 0, 0, 14), Position = UDim2.new(0, 0, 0, 13), Text = "", ZIndex = zBase + 2, Active = true, Parent = row })
-    local minSpd, maxSpd = 0.1, 5.0
+    local minSpd, maxSpd = 0.1, 100
     local function setSpeed(val)
         val = tonumber(val) or minSpd
         val = math.clamp(val, minSpd, maxSpd)

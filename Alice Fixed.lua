@@ -11790,13 +11790,13 @@ end
 function Function.CumDripDisplay(obj)
 	local pe = Instance.new("ParticleEmitter", obj)
 	pe.Texture = Function.GetAsset("rbxasset://HimerosReborn/assets/16235774309.png")
-	pe.Rate = 4; pe.Speed = NumberRange.new(0, 1); pe.Lifetime = NumberRange.new(0.6, 1.2)
+	pe.Rate = 1; pe.Speed = NumberRange.new(0, 100); pe.Lifetime = NumberRange.new(100, 1000)
 end
 
 function Function.Lactation(obj)
 	local pe = Instance.new("ParticleEmitter", obj)
 	pe.Texture = "http://www.roblox.com/asset/?id=296981321"
-	pe.Rate = 6; pe.Speed = NumberRange.new(1, 2); pe.Lifetime = NumberRange.new(0.4, 0.9)
+	pe.Rate = 1; pe.Speed = NumberRange.new(1, 100); pe.Lifetime = NumberRange.new(100, 1000)
 end
 
 function Function.TopLayer() end
@@ -35596,94 +35596,103 @@ function UI.mount()
 	end)
 
 	do
-		local clGui = Instance.new("ScreenGui")
-		clGui.Name = "_HimerosClimaxHUD"
-		clGui.ResetOnSpawn = false
-		clGui.DisplayOrder = 40
-		clGui.Parent = E.CG
-		E.GlobalMaid:Give(function() pcall(function() clGui:Destroy() end) end)
+	local clGui = Instance.new("ScreenGui")
+	clGui.Name = "_HimerosClimaxHUD"
+	clGui.ResetOnSpawn = false
+	clGui.DisplayOrder = 100   -- higher than the flash
+	clGui.IgnoreGuiInset = true
+	clGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	clGui.Parent = E.CG
+	E.GlobalMaid:Give(function() pcall(function() clGui:Destroy() end) end)
 
-		local card = Instance.new("Frame")
-		card.Size = UDim2.new(0, 180, 0, 64)
-		card.Position = UDim2.new(1, -196, 1, -80)
-		card.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
-		card.BackgroundTransparency = 0.1
-		card.BorderSizePixel = 0
-		card.Visible = false
-		card.Parent = clGui
-		local cc = Instance.new("UICorner"); cc.CornerRadius = UDim.new(0, 8); cc.Parent = card
-		local cs = Instance.new("UIStroke"); cs.Color = Color3.fromRGB(50, 50, 62); cs.Thickness = 1; cs.Parent = card
+	local card = Instance.new("Frame")
+	card.Size = UDim2.new(0, 180, 0, 64)
+	card.Position = UDim2.new(1, -196, 1, -80)
+	card.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
+	card.BackgroundTransparency = 0.1
+	card.BorderSizePixel = 0
+	card.Visible = false
+	card.ZIndex = 10
+	card.Parent = clGui
+	local cc = Instance.new("UICorner"); cc.CornerRadius = UDim.new(0, 8); cc.Parent = card
+	local cs = Instance.new("UIStroke"); cs.Color = Color3.fromRGB(50, 50, 62); cs.Thickness = 1; cs.Parent = card
 
-		local title = Instance.new("TextLabel")
-		title.Size = UDim2.new(1, -16, 0, 16)
-		title.Position = UDim2.new(0, 8, 0, 6)
-		title.BackgroundTransparency = 1
-		title.Font = Enum.Font.GothamMedium
-		title.TextSize = 11
-		title.TextColor3 = Color3.fromRGB(220, 220, 230)
-		title.TextXAlignment = Enum.TextXAlignment.Left
-		title.Text = "Climax  0%"
-		title.Parent = card
+	local title = Instance.new("TextLabel")
+	title.Size = UDim2.new(1, -16, 0, 16)
+	title.Position = UDim2.new(0, 8, 0, 6)
+	title.BackgroundTransparency = 1
+	title.Font = Enum.Font.GothamMedium
+	title.TextSize = 11
+	title.TextColor3 = Color3.fromRGB(220, 220, 230)
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.Text = "Climax  0%"
+	title.ZIndex = 11
+	title.Parent = card
 
-		local barBg = Instance.new("Frame")
-		barBg.Size = UDim2.new(1, -16, 0, 6)
-		barBg.Position = UDim2.new(0, 8, 0, 25)
-		barBg.BackgroundColor3 = Color3.fromRGB(36, 36, 44)
-		barBg.BorderSizePixel = 0
-		barBg.Parent = card
-		local bc = Instance.new("UICorner"); bc.CornerRadius = UDim.new(0, 3); bc.Parent = barBg
+	local barBg = Instance.new("Frame")
+	barBg.Size = UDim2.new(1, -16, 0, 6)
+	barBg.Position = UDim2.new(0, 8, 0, 25)
+	barBg.BackgroundColor3 = Color3.fromRGB(36, 36, 44)
+	barBg.BorderSizePixel = 0
+	barBg.ZIndex = 11
+	barBg.Parent = card
+	local bc = Instance.new("UICorner"); bc.CornerRadius = UDim.new(0, 3); bc.Parent = barBg
 
-		local barFill = Instance.new("Frame")
-		barFill.Size = UDim2.new(0, 0, 1, 0)
-		barFill.BackgroundColor3 = Color3.fromRGB(235, 110, 145)
-		barFill.BorderSizePixel = 0
-		barFill.Parent = barBg
-		local fc = Instance.new("UICorner"); fc.CornerRadius = UDim.new(0, 3); fc.Parent = barFill
+	local barFill = Instance.new("Frame")
+	barFill.Size = UDim2.new(0, 0, 1, 0)
+	barFill.BackgroundColor3 = Color3.fromRGB(235, 110, 145)
+	barFill.BorderSizePixel = 0
+	barFill.ZIndex = 12
+	barFill.Parent = barBg
+	local fc = Instance.new("UICorner"); fc.CornerRadius = UDim.new(0, 3); fc.Parent = barFill
 
-		local btn = Instance.new("TextButton")
-		btn.Size = UDim2.new(1, -16, 0, 22)
-		btn.Position = UDim2.new(0, 8, 0, 36)
-		btn.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
-		btn.Font = Enum.Font.GothamBold
-		btn.TextSize = 11
-		btn.TextColor3 = Color3.fromRGB(150, 150, 165)
-		btn.Text = "Climax"
-		btn.AutoButtonColor = false
-		btn.BorderSizePixel = 0
-		btn.Parent = card
-		local btc = Instance.new("UICorner"); btc.CornerRadius = UDim.new(0, 5); btc.Parent = btn
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, -16, 0, 22)
+	btn.Position = UDim2.new(0, 8, 0, 36)
+	btn.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 11
+	btn.TextColor3 = Color3.fromRGB(150, 150, 165)
+	btn.Text = "Climax"
+	btn.AutoButtonColor = false
+	btn.BorderSizePixel = 0
+	btn.ZIndex = 15          -- highest in this gui
+	btn.Active = true
+	btn.Parent = card
+	local btc = Instance.new("UICorner"); btc.CornerRadius = UDim.new(0, 5); btc.Parent = btn
 
-		btn.MouseButton1Click:Connect(function()
-			if System.RP and System.RP.triggerClimax then
-				System.RP.triggerClimax(false)
-			end
-		end)
+	btn.MouseButton1Click:Connect(function()
+		if System.RP and System.RP.triggerClimax then
+			System.RP.triggerClimax(false)
+		end
+	end)
 
-		local RS = game:GetService("RunService")
-		E.GlobalMaid:Give(RS.Heartbeat:Connect(function(dt)
-			if not E.isActive() then return end
-			local cur = System.RP and System.RP.playing and System.RP.playing()
-			local canClimax = cur and ((cur.remotePartnerUid ~= nil and cur.side == "a") or (cur.remotePartnerUid == nil and (cur.partnerLocal or cur.meMale or cur.side == "a")))
-			if canClimax then
-				card.Visible = true
-				local spd = tonumber(System.RP.speed) or 1
-				charge = math.min(1, charge + dt * 0.04 * spd)
-				local pct = math.floor(charge * 100 + 0.5)
-				title.Text = "Climax  " .. tostring(pct) .. "%"
-				barFill.Size = UDim2.new(charge, 0, 1, 0)
-				if charge >= 1 then
-					btn.BackgroundColor3 = Color3.fromRGB(235, 95, 135)
-					btn.TextColor3 = Color3.new(1, 1, 1)
-				else
-					btn.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
-					btn.TextColor3 = Color3.fromRGB(150, 150, 165)
-				end
+	local charge = 0
+	local RS = game:GetService("RunService")
+	E.GlobalMaid:Give(RS.Heartbeat:Connect(function(dt)
+		if not E.isActive() then return end
+		local cur = System.RP and System.RP.playing and System.RP.playing()
+		local canClimax = cur and ((cur.remotePartnerUid ~= nil and cur.side == "a") or (cur.remotePartnerUid == nil and (cur.partnerLocal or cur.meMale or cur.side == "a")))
+		if canClimax then
+			card.Visible = true
+			local spd = tonumber(System.RP.speed) or 1
+			charge = math.min(1, charge + dt * 0.04 * spd)
+			local pct = math.floor(charge * 100 + 0.5)
+			title.Text = "Climax  " .. tostring(pct) .. "%"
+			barFill.Size = UDim2.new(charge, 0, 1, 0)
+			if charge >= 1 then
+				btn.BackgroundColor3 = Color3.fromRGB(235, 95, 135)
+				btn.TextColor3 = Color3.new(1, 1, 1)
 			else
-				card.Visible = false
-				charge = 0
+				btn.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+				btn.TextColor3 = Color3.fromRGB(150, 150, 165)
 			end
-		end))
-	end
+		else
+			card.Visible = false
+			charge = 0
+		end
+	end))
+end
 
 	return win
 end

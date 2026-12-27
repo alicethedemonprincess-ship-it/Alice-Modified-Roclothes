@@ -35655,7 +35655,6 @@ function UI.mount()
 
 		local charge = 0
 		btn.MouseButton1Click:Connect(function()
-			charge = 0
 			if System.RP and System.RP.triggerClimax then
 				System.RP.triggerClimax(false)
 			end
